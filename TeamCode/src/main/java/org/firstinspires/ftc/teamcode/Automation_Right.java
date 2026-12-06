@@ -80,8 +80,8 @@ public class Automation_Right extends LinearOpMode {
             intakeMotor.setPower(1);
             launcher.setPower(1);
             // Getting in position to shoot balls
-            move(1000, "f");
-            move(350, "r");
+            move(1100, "f");
+            move(300, "r");
             // Shoot balls
             gate.setDirection(Servo.Direction.FORWARD);
             gate.setPosition(0.5);
@@ -104,7 +104,7 @@ public class Automation_Right extends LinearOpMode {
 
             // moving backward a little to avoid hitting the flower when parking
             move(100,"b");
-            move(350, "l");
+            move(420, "l");
 
 
             move(1000, "f");
