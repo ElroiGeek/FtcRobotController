@@ -38,8 +38,8 @@ public class TeleOpCode extends LinearOpMode {
         waitForStart();
         double tgtPowerY=0;
         double tgtPowerX=0;
-        double launcherPower=0.62;
-        launcher.setPower(0.62);
+        double launcherPower=0.5;
+        launcher.setPower(0.635);
         intakeMotor.setPower(1);
         while (opModeIsActive()){
 
@@ -51,19 +51,15 @@ public class TeleOpCode extends LinearOpMode {
             if(gamepad1.right_trigger_pressed)
             {
                 gate.setDirection(Servo.Direction.REVERSE);
-                gate.setPosition(0.5);
+                gate.setPosition(0.4);
 
 
             }
             else
             {
                 gate.setDirection(Servo.Direction.FORWARD);
-                gate.setPosition(0.93);
+                gate.setPosition(0.89);
             }
-            if(gamepad1.x)
-                launcherPower=0.62;
-            else if(gamepad1.y)
-                launcherPower=0.7;
             launcher.setPower(launcherPower);
             telemetry.addData("Status", "Running");
             telemetry.update();

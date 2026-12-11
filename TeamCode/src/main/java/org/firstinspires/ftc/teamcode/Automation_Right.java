@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode;
 
 
 
+import android.util.Size;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 
@@ -12,6 +14,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
+import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
 
 
@@ -31,6 +37,8 @@ public class Automation_Right extends LinearOpMode {
 
 
 
+    private VisionPortal vPortal;
+    private AprilTagProcessor processor;
 
     private DcMotor intakeMotor;
 
@@ -50,10 +58,22 @@ public class Automation_Right extends LinearOpMode {
 
     @Override
     public void runOpMode(){
+/*
+        processor = new AprilTagProcessor.Builder()
+                .setDrawAxes(true)
+                .setDrawCubeProjection(true)
+                .build();
 
+        vPortal = new VisionPortal.Builder()
+                .setCamera(hardwareMap.get(CameraName.class, "Webcam"))
+                .addProcessor(processor)
+                .setCameraResolution(new Size(640, 480))
+                .setStreamFormat(VisionPortal.StreamFormat.YUY2)
+                .enableLiveView(true)
+                .setAutoStopLiveView(true)
+                .build();
 
-
-
+ */
         lMotor = hardwareMap.get(DcMotor.class, "lMotor");
         rMotor = hardwareMap.get(DcMotor.class, "rMotor");
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
@@ -74,20 +94,20 @@ public class Automation_Right extends LinearOpMode {
 
 
         if(opModeIsActive()) {
-            gate.setDirection(Servo.Direction.REVERSE);
-            gate.setPosition(0.93);
+            gate.setDirection(Servo.Direction.FORWARD);
+            gate.setPosition(0.89);
 
             intakeMotor.setPower(1);
-            launcher.setPower(1);
+            launcher.setPower(0.63);
             // Getting in position to shoot balls
             move(1100, "f");
             move(300, "r");
             // Shoot balls
-            gate.setDirection(Servo.Direction.FORWARD);
-            gate.setPosition(0.5);
-            sleep(4000);
             gate.setDirection(Servo.Direction.REVERSE);
-            gate.setPosition(0.93);
+            gate.setPosition(0.4);
+            sleep(4000);
+            gate.setDirection(Servo.Direction.FORWARD);
+            gate.setPosition(0.89);
 
 
             // turn around and move across the map while the intake is on,
@@ -95,11 +115,11 @@ public class Automation_Right extends LinearOpMode {
             move(600, "r");
             move(2000,"f");
             // Shoot balls
-            gate.setDirection(Servo.Direction.FORWARD);
-            gate.setPosition(0.5);
-            sleep(4000);
             gate.setDirection(Servo.Direction.REVERSE);
-            gate.setPosition(0.93);
+            gate.setPosition(0.4);
+            sleep(4000);
+            gate.setDirection(Servo.Direction.FORWARD);
+            gate.setPosition(0.89);
 
 
             // moving backward a little to avoid hitting the flower when parking
