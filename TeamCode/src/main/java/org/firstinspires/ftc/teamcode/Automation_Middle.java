@@ -91,44 +91,42 @@ public class Automation_Middle extends LinearOpMode {
 
 
         waitForStart();
-        double launcherPower=0.63;
+        double launcherPower=0.54;
 
         if(opModeIsActive()) {
             gate.setDirection(Servo.Direction.FORWARD);
             gate.setPosition(0.89);
 
-            intakeMotor.setPower(1);
+            intakeMotor.setPower(0.5);
             launcher.setPower(launcherPower);
             // Getting in position to shoot balls
-            move(300, "r");
-            move(800, "f");
-            move(300, "l");
 
-            move(1000, "f");
-            move(270, "r");
             // Shoot balls
+            sleep(2000);
             gate.setDirection(Servo.Direction.REVERSE);
             gate.setPosition(0.4);
             sleep(4000);
             gate.setDirection(Servo.Direction.FORWARD);
             gate.setPosition(0.89);
-
+            sleep(1000);
 
             // turn around and move across the map while the intake is on,
             // hopefully we pick up some balls on the way
-            move(500, "r");
-            move(2000,"f");
+            move(490 , "r");
+
+            move(1700,"f");
             // Shoot balls
             gate.setDirection(Servo.Direction.REVERSE);
             gate.setPosition(0.4);
             sleep(4000);
             gate.setDirection(Servo.Direction.FORWARD);
             gate.setPosition(0.89);
+
 
 
             // moving backward a little to avoid hitting the flower when parking
             move(100,"b");
-            move(350, "l");
+            move(260, "l");
 
 
             move(1000, "f");
