@@ -38,9 +38,10 @@ public class TeleOpCode extends LinearOpMode {
         waitForStart();
         double tgtPowerY=0;
         double tgtPowerX=0;
-        double launcherPower=0.5;
-        launcher.setPower(0.635);
-        intakeMotor.setPower(1);
+        double laucherPower=0.635;
+        double intake = 1;
+        launcher.setPower(laucherPower);
+        intakeMotor.setPower(intake);
         while (opModeIsActive()){
 
 
@@ -60,7 +61,12 @@ public class TeleOpCode extends LinearOpMode {
                 gate.setDirection(Servo.Direction.FORWARD);
                 gate.setPosition(0.89);
             }
-            launcher.setPower(launcherPower);
+            if(gamepad1.a) // if a pressed reverse intake
+                intake=-1;
+            if(gamepad1.b) // if b pressed normal intake
+                intake=1;
+            intakeMotor.setPower(intake);
+            launcher.setPower(laucherPower);
             telemetry.addData("Status", "Running");
             telemetry.update();
 
