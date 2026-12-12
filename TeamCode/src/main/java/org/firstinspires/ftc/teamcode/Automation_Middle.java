@@ -95,7 +95,7 @@ public class Automation_Middle extends LinearOpMode {
 
             // turn around and move across the map while the intake is on,
             // hopefully we pick up some balls on the way
-            move(600, "r");
+            move(450, "r");
             move(2000,"f");
             // Shoot balls
             gate.setDirection(Servo.Direction.REVERSE);

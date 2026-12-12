@@ -100,8 +100,8 @@ public class Automation_Right extends LinearOpMode {
             intakeMotor.setPower(1);
             launcher.setPower(0.63);
             // Getting in position to shoot balls
-            move(1100, "f");
-            move(300, "r");
+            move(1000, "f");
+            move(270, "r");
             // Shoot balls
             gate.setDirection(Servo.Direction.REVERSE);
             gate.setPosition(0.4);
